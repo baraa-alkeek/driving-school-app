@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دخول الطالب</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/student.js" defer></script>
+
+<style>
+  body {
+    background: #1e293b;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+  }
+  .wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .card {
+    background: #334155;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+  }
+  .btn {
+    padding: 10px 20px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: #0284c7;
+  }
+
+  /* ✅ رسالة تنبيه لطيفة */
+  #loginMessage {
+    margin-top: 14px;
+    padding: 10px;
+    display: none;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+</style>
+
+</head>
+
+<body>
+<div class="wrapper">
+  <div class="card">
+    <div class="logo">
+      <img src="images/logo.png" alt="البرماوي لتعليم القيادة" width="120">
+    </div>
+    <h1>دخول الطالب</h1>
+
+    <input type="text" id="studentName" placeholder="الاسم الكامل" required>
+    <input type="password" id="examPassword" placeholder="كلمة مرور الامتحان" required>
+
+    <button id="startExamBtn" class="btn">ابدأ الاختبار</button>
+
+    <div id="loginMessage"></div>
+  </div>
+</div>
+</body>
+</html>

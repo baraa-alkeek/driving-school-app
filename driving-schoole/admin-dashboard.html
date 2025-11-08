@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المسؤول</title>
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+<div class="wrapper">
+  <div class="card">
+    <div class="logo">
+      <img src="images/logo.png" alt="البرماوي لتعليم القيادة">
+    </div>
+
+    <h1>لوحة المسؤول</h1>
+
+    <!-- لوحة إدارة الأسئلة -->
+    <div class="admin-controls">
+      <button class="btn" id="showQuestionsBtn">عرض الأسئلة</button>
+      <button class="btn" id="addQuestionBtn">إضافة سؤال جديد</button>
+      <button class="btn" id="downloadQuestionsBtn">تنزيل الأسئلة Excel</button>
+      <button class="btn" id="downloadResultsBtn">تنزيل النتائج Excel</button>
+    </div>
+
+    <ul class="admin-list" id="adminQuestions"></ul>
+
+    <h2>نتائج الطلاب</h2>
+    <table id="resultsTable">
+      <thead>
+        <tr><th>اسم الطالب</th><th>العلامة</th><th>التقييم</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- إدارة كلمات المرور للامتحانات -->
+    <h2>إدارة كلمات المرور للامتحانات</h2>
+    <input type="text" id="examPassword" placeholder="كلمة المرور"/>
+    <input type="datetime-local" id="examStart"/>
+    <input type="number" id="examIdInput" placeholder="رقم الامتحان"/>
+    <button class="btn" id="addExamBtn">إنشاء امتحان</button>
+    <div id="examsList"></div>
+  </div>
+</div>
+
+<!-- Modal لإضافة/تعديل الأسئلة -->
+<div class="modal" id="questionModal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <h2 id="modalTitle">إضافة سؤال</h2>
+    <form id="questionForm">
+      <label>نص السؤال:</label>
+      <input type="text" id="qText" required>
+      <label>الخيارات (افصل بين كل خيار بفاصلة):</label>
+      <input type="text" id="qChoices" required>
+      <label>رقم الجواب الصحيح (1-4):</label>
+      <input type="number" id="qAnswer" min="1" max="4" required>
+      <label>رابط الصورة (اختياري):</label>
+      <input type="text" id="qImage">
+      <label>الصعوبة:</label>
+      <select id="qDifficulty">
+        <option value="سهل">سهل</option>
+        <option value="متوسط">متوسط</option>
+        <option value="صعب">صعب</option>
+      </select>
+      <label>رقم الامتحان:</label>
+      <input type="number" id="qExamId" required>
+      <button type="submit" class="btn" id="saveQuestionBtn">حفظ السؤال</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
